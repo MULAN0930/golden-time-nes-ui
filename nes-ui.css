@@ -1,0 +1,273 @@
+@import url("https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@500;700;900&family=Press+Start+2P&display=swap");
+
+/* =========================================================
+   골든타임 NES UI — components
+   색과 폰트는 tokens.css(--nes-*, --font-*)를 읽습니다.
+   --s : UI 배율. 1 = 피그마 원본, 2 = 1920×1080 게임 화면
+   --u : 픽셀 1칸 = 4px × 배율
+   ========================================================= */
+:root { --s: 1; }
+/* --u를 각 컴포넌트에서 다시 계산 → 부모에 style="--s:2"만 주면 그 안이 2배 */
+:root, .gt-ui, .gt-px, .gt-overlay, .gt-marker, .gt-legal, .gt-world-anchor { --u: calc(4px * var(--s)); }
+.gt-ui, .gt-ui *, .gt-ui *::before, .gt-ui *::after { box-sizing: border-box; }
+
+/* ---------- 픽셀 박스 (모든 컴포넌트의 바탕) ----------
+   바깥 4방향 그림자 = 4px 테두리, 모서리 1칸이 비어 "깎인" 모양
+   안쪽 그림자 = 오른쪽 아래 음영 (눌리면 왼쪽 위로) */
+.gt-px {
+  --px-fill: var(--nes-white);
+  --px-border: var(--nes-ink);
+  --px-shade: transparent;
+  --px-inset: calc(-1 * var(--u)) calc(-1 * var(--u));
+  position: relative;
+  background: var(--px-fill);
+  margin: var(--u);
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    0 calc(-1 * var(--u)) 0 0 var(--px-border),
+    0 var(--u) 0 0 var(--px-border),
+    calc(-1 * var(--u)) 0 0 0 var(--px-border),
+    var(--u) 0 0 0 var(--px-border),
+    inset var(--px-inset) 0 0 var(--px-shade);
+}
+
+/* ---------- 아이콘 ---------- */
+.gt-icon { display: inline-block; flex: none; width: calc(24px * var(--s)); height: calc(24px * var(--s)); line-height: 0; color: inherit; }
+.gt-icon svg { width: 100%; height: 100%; display: block; }
+.gt-icon--36 { width: calc(36px * var(--s)); height: calc(36px * var(--s)); }
+.gt-icon--48 { width: calc(48px * var(--s)); height: calc(48px * var(--s)); }
+
+/* ---------- 텍스트 ---------- */
+.gt-t-display { font: 400 calc(56px * var(--s))/1.1 var(--font-display); }
+.gt-t-title   { font: 400 calc(36px * var(--s))/1.2 var(--font-display); }
+.gt-t-label   { font: 400 calc(24px * var(--s))/1.2 var(--font-display); }
+.gt-t-body    { font: 700 calc(18px * var(--s))/1.5 var(--font-body); }
+.gt-t-caption { font: 500 calc(14px * var(--s))/1.5 var(--font-body); }
+.gt-t-num-l   { font: 400 calc(32px * var(--s))/1 var(--font-num); }
+.gt-t-num-s   { font: 400 calc(16px * var(--s))/1 var(--font-num); }
+.gt-t-tag     { font: 400 calc(12px * var(--s))/1 var(--font-num); }
+
+/* ---------- Button ---------- */
+.gt-btn {
+  --px-shade: var(--nes-gray);
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: calc(3 * var(--u));
+  padding: calc(4 * var(--u)) calc(6 * var(--u));
+  font: 400 calc(24px * var(--s))/1.2 var(--font-display);
+  color: var(--nes-ink);
+  cursor: pointer; user-select: none; text-decoration: none;
+}
+.gt-btn > * { position: relative; }
+.gt-btn:active:not(:disabled), .gt-btn.is-pressed { --px-inset: var(--u) var(--u); }
+.gt-btn:active:not(:disabled) > *, .gt-btn.is-pressed > * { top: var(--u); left: var(--u); }
+.gt-btn:focus-visible { outline: var(--u) solid var(--nes-yellow); outline-offset: calc(2 * var(--u)); }
+.gt-btn--primary { --px-fill: var(--nes-blue);   --px-shade: var(--nes-blue-dark);   color: var(--nes-white); }
+.gt-btn--success { --px-fill: var(--nes-green);  --px-shade: var(--nes-green-dark);  color: var(--nes-ink); }
+.gt-btn--warning { --px-fill: var(--nes-yellow); --px-shade: var(--nes-yellow-dark); color: var(--nes-ink); }
+.gt-btn--error   { --px-fill: var(--nes-red);    --px-shade: var(--nes-red-dark);    color: var(--nes-white); }
+.gt-btn:disabled, .gt-btn.is-disabled {
+  --px-fill: var(--nes-gray); --px-shade: var(--nes-gray-dark); --px-border: var(--nes-gray-dark);
+  color: var(--nes-gray-dark); cursor: not-allowed;
+}
+.gt-btn--block { display: flex; width: calc(100% - 2 * var(--u)); }
+
+/* ---------- IconButton ---------- */
+.gt-icon-btn { --px-shade: var(--nes-gray); display: inline-flex; padding: calc(3 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(3 * var(--u)); color: var(--nes-ink); cursor: pointer; }
+.gt-icon-btn .gt-icon { width: calc(36px * var(--s)); height: calc(36px * var(--s)); }
+.gt-icon-btn:active { --px-inset: var(--u) var(--u); }
+.gt-icon-btn:focus-visible { outline: var(--u) solid var(--nes-yellow); outline-offset: calc(2 * var(--u)); }
+
+/* ---------- Toggle ---------- */
+.gt-toggle {
+  --px-fill: var(--nes-gray); --px-shade: var(--nes-gray-dark); --px-border: var(--nes-gray-dark);
+  min-width: calc(112px * var(--s));
+  padding: calc(3.5 * var(--u)) calc(4 * var(--u)) calc(4.5 * var(--u)) calc(3 * var(--u));
+  font: 400 calc(16px * var(--s))/1 var(--font-num);
+  color: var(--nes-hud); cursor: pointer;
+}
+.gt-toggle[aria-pressed="true"] { --px-fill: var(--nes-green); --px-shade: var(--nes-green-dark); --px-border: var(--nes-ink); color: var(--nes-ink); }
+.gt-toggle:focus-visible { outline: var(--u) solid var(--nes-yellow); outline-offset: calc(2 * var(--u)); }
+
+/* ---------- GoldenTimeHUD ---------- */
+.gt-hud {
+  --px-fill: var(--nes-hud); --px-shade: var(--nes-black);
+  --gt-gauge-color: var(--nes-green);
+  display: inline-flex; align-items: center; gap: calc(4 * var(--u));
+  padding: calc(4 * var(--u)) calc(6 * var(--u)) calc(4 * var(--u)) calc(5 * var(--u));
+  color: var(--nes-white);
+}
+.gt-hud > .gt-icon { color: var(--nes-yellow); }
+.gt-hud__label { font: 400 calc(24px * var(--s))/1.2 var(--font-display); white-space: nowrap; }
+.gt-gauge { width: calc(320px * var(--s)); height: calc(32px * var(--s)); padding: var(--u); background: var(--nes-ink); flex: none; }
+.gt-gauge__track { position: relative; height: 100%; background: var(--nes-black); overflow: hidden; }
+.gt-gauge__fill {
+  height: 100%; width: calc(var(--gt-pct, 1) * 100%);
+  background: var(--gt-gauge-color);
+  box-shadow: inset 0 var(--u) 0 0 rgb(255 255 255 / .35);
+  transition: width .25s steps(4);
+}
+.gt-gauge__track::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(22px * var(--s)), var(--nes-ink) calc(22px * var(--s)) calc(26px * var(--s)));
+}
+.gt-hud__time { font: 400 calc(32px * var(--s))/1 var(--font-num); min-width: 5ch; text-align: right; }
+.gt-hud[data-state="caution"] { --gt-gauge-color: var(--nes-yellow); }
+.gt-hud[data-state="danger"]  { --gt-gauge-color: var(--nes-red); }
+.gt-hud[data-state="danger"] .gt-hud__time { color: var(--nes-red); animation: gt-blink 1s steps(1) infinite; }
+.gt-hud[data-state="over"] .gt-hud__time { color: var(--nes-red); }
+
+/* ---------- ItemButton ---------- */
+.gt-item {
+  --px-shade: var(--nes-gray);
+  --gt-item-color: var(--nes-blue-dark);
+  display: inline-flex; flex-direction: column; align-items: center; gap: calc(2 * var(--u));
+  width: calc(128px * var(--s));
+  padding: calc(4 * var(--u)) calc(3 * var(--u)) calc(5 * var(--u));
+  font: 700 calc(18px * var(--s))/1.3 var(--font-body);
+  color: var(--nes-ink); cursor: pointer;
+}
+.gt-item > .gt-icon { width: calc(48px * var(--s)); height: calc(48px * var(--s)); color: var(--gt-item-color); }
+.gt-item--force { --gt-item-color: var(--nes-red-dark); }
+.gt-item:active:not(:disabled) { --px-inset: var(--u) var(--u); }
+.gt-item__badge {
+  position: absolute; top: calc(-3 * var(--u)); right: calc(-3 * var(--u));
+  padding: calc(2 * var(--u)) calc(2.5 * var(--u));
+  background: var(--nes-red); color: var(--nes-ink);
+  outline: var(--u) solid var(--nes-ink);
+  font: 400 calc(12px * var(--s))/1 var(--font-num);
+}
+.gt-item:disabled, .gt-item.is-empty {
+  --px-fill: var(--nes-gray); --px-shade: var(--nes-gray-dark); --px-border: var(--nes-gray-dark);
+  --gt-item-color: var(--nes-gray-dark); color: var(--nes-hud); cursor: not-allowed;
+}
+.gt-item:disabled .gt-item__badge, .gt-item.is-empty .gt-item__badge { background: var(--nes-gray-dark); outline-color: var(--nes-gray-dark); color: var(--nes-white); }
+
+/* ---------- SpeechBubble ---------- */
+.gt-bubble {
+  display: inline-flex; align-items: center; gap: calc(4 * var(--u));
+  max-width: calc(360px * var(--s));
+  padding: calc(4 * var(--u)) calc(5 * var(--u)) calc(5 * var(--u));
+  margin-bottom: calc(6 * var(--u));
+  font: 700 calc(18px * var(--s))/1.5 var(--font-body);
+  color: var(--nes-ink);
+}
+.gt-bubble::after {
+  content: ""; position: absolute;
+  left: calc(8 * var(--u)); top: calc(100% - var(--u));
+  width: calc(7 * var(--u)); height: calc(5 * var(--u));
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 5' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M1 0h5v1H1zM1 1h4v1H1zM1 2h3v1H1zM1 3h1v1H1z'/%3E%3Cpath fill='%23212529' d='M0 0h1v4H0zM6 0h1v1H6zM5 1h1v1H5zM4 2h1v1H4zM2 3h2v1H2zM0 4h2v1H0z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.gt-bubble--tail-right::after { left: auto; right: calc(8 * var(--u)); transform: scaleX(-1); }
+.gt-bubble__speaker { display: block; font: 500 calc(14px * var(--s))/1.5 var(--font-body); color: var(--nes-red-dark); }
+.gt-bubble em { font-style: normal; color: var(--nes-red-dark); }
+.gt-bubble--megaphone { max-width: none; padding: calc(5 * var(--u)) calc(7 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u)); }
+.gt-bubble--megaphone > .gt-icon { width: calc(48px * var(--s)); height: calc(48px * var(--s)); color: var(--nes-red); }
+
+/* ---------- DialogBox (인트로 독백) ---------- */
+.gt-dialog {
+  --px-fill: var(--nes-ink); --px-border: var(--nes-white);
+  display: flex; flex-direction: column; gap: calc(3 * var(--u));
+  width: calc(760px * var(--s)); max-width: calc(100% - 2 * var(--u));
+  padding: calc(7 * var(--u)) calc(8 * var(--u));
+  font: 700 calc(18px * var(--s))/1.6 var(--font-body);
+  color: var(--nes-white);
+}
+.gt-dialog__name { align-self: flex-start; padding: calc(1.5 * var(--u)) calc(3 * var(--u)); background: var(--nes-yellow); color: var(--nes-ink); font: 400 calc(24px * var(--s))/1.2 var(--font-display); }
+.gt-dialog__text { margin: 0; min-height: 1.6em; }
+.gt-dialog__next { position: absolute; right: calc(6 * var(--u)); bottom: calc(5 * var(--u)); color: var(--nes-white); animation: gt-bob .6s steps(2) infinite; }
+
+/* ---------- ChoicePanel ---------- */
+.gt-choice {
+  --px-fill: var(--nes-ink); --px-border: var(--nes-white);
+  display: flex; flex-direction: column; gap: calc(4 * var(--u));
+  width: calc(560px * var(--s)); max-width: calc(100% - 2 * var(--u));
+  padding: calc(7 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u)) calc(7 * var(--u));
+  color: var(--nes-white);
+}
+.gt-choice__q { margin: 0; font: 400 calc(24px * var(--s))/1.2 var(--font-display); }
+.gt-choice__option { display: flex; align-items: center; gap: calc(3 * var(--u)); }
+.gt-choice__option > .gt-btn { flex: 1; }
+.gt-choice__cursor { color: var(--nes-yellow); visibility: hidden; }
+.gt-choice__option[aria-selected="true"] .gt-choice__cursor { visibility: visible; animation: gt-nudge .6s steps(2) infinite; }
+
+/* ---------- MyCarMarker ---------- */
+.gt-marker { display: inline-flex; flex-direction: column; align-items: center; gap: var(--u); pointer-events: none; animation: gt-bob .8s steps(2) infinite; }
+.gt-marker__tag { --px-fill: var(--nes-yellow); --px-shade: var(--nes-yellow-dark); display: flex; flex-direction: column; align-items: center; gap: calc(1.5 * var(--u)); padding: calc(3 * var(--u)) calc(4.5 * var(--u)) calc(4 * var(--u)) calc(3.5 * var(--u)); }
+.gt-marker__title { font: 400 calc(12px * var(--s))/1 var(--font-num); color: var(--nes-ink); }
+.gt-marker__plate { font: 400 calc(16px * var(--s))/1 var(--font-num); color: var(--nes-red-dark); }
+.gt-marker > .gt-icon { color: var(--nes-yellow); }
+.gt-world-anchor { position: absolute; transform: translate(-50%, -100%); pointer-events: none; }
+
+/* ---------- Overlay / ResultPopup ---------- */
+.gt-overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgb(0 0 0 / .55); }
+.gt-overlay--inline { position: relative; inset: auto; padding: calc(16 * var(--u)) calc(4 * var(--u)) calc(6 * var(--u)); }
+.gt-popup {
+  --px-shade: var(--nes-gray);
+  --gt-accent: var(--nes-green); --gt-accent-dark: var(--nes-green-dark); --gt-title: var(--nes-green-dark);
+  display: flex; flex-direction: column; align-items: center; gap: calc(5 * var(--u));
+  width: calc(640px * var(--s)); max-width: calc(100% - 2 * var(--u));
+  padding: calc(14 * var(--u)) calc(11 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u));
+  text-align: center; color: var(--nes-ink);
+  animation: gt-pop .32s steps(6) both;
+}
+.gt-popup--fail, .gt-popup--timeover { --gt-accent: var(--nes-red); --gt-accent-dark: var(--nes-red-dark); --gt-title: var(--nes-red-dark); }
+.gt-popup--easteregg { --gt-accent: var(--nes-yellow); --gt-accent-dark: var(--nes-yellow-dark); --gt-title: var(--nes-ink); }
+.gt-popup__badge {
+  --px-fill: var(--gt-accent); --px-shade: var(--gt-accent-dark);
+  position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
+  margin: 0; padding: calc(3 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u)) calc(3 * var(--u));
+  color: var(--nes-white);
+}
+.gt-popup--easteregg .gt-popup__badge { color: var(--nes-ink); }
+.gt-popup__badge .gt-icon { width: calc(36px * var(--s)); height: calc(36px * var(--s)); }
+.gt-popup__title { margin: 0; font: 400 calc(56px * var(--s))/1.1 var(--font-display); color: var(--gt-title); }
+.gt-popup__sub { margin: 0; font: 700 calc(18px * var(--s))/1.5 var(--font-body); }
+.gt-popup__msg { margin: 0; font: 500 calc(14px * var(--s))/1.5 var(--font-body); color: var(--nes-hud); }
+.gt-popup__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(4 * var(--u)); }
+.gt-stats { --px-fill: var(--nes-paper); display: grid; gap: calc(3.5 * var(--u)); width: calc(100% - 2 * var(--u)); padding: calc(5 * var(--u)) calc(7 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u)); }
+.gt-stats__row { display: flex; align-items: center; gap: calc(3 * var(--u)); font: 700 calc(18px * var(--s))/1.4 var(--font-body); text-align: left; }
+.gt-stats__label { flex: 1; }
+.gt-stats__value { font: 400 calc(16px * var(--s))/1 var(--font-num); }
+.gt-stats__value--good { color: var(--nes-green-dark); }
+.gt-stats__value--bad { color: var(--nes-red-dark); }
+
+/* ---------- LegalCard (현실 톤: 픽셀 아님) ---------- */
+.gt-legal {
+  position: relative; width: calc(480px * var(--s)); max-width: 100%;
+  padding: calc(6 * var(--u)) calc(7 * var(--u));
+  background: var(--nes-paper); border: 1px solid var(--nes-paper-line); border-radius: 0;
+  font-family: var(--font-body); color: var(--nes-ink); text-align: left;
+}
+.gt-legal__title { margin: 0 0 calc(3 * var(--u)); padding-bottom: calc(2 * var(--u)); border-bottom: 2px solid var(--nes-ink); font: 900 calc(20px * var(--s))/1.4 var(--font-body); }
+.gt-legal dl { display: grid; grid-template-columns: calc(72px * var(--s)) 1fr; gap: calc(2 * var(--u)) calc(4 * var(--u)); margin: 0; font-size: calc(14px * var(--s)); line-height: 1.5; }
+.gt-legal dt { color: var(--nes-hud); font-weight: 500; }
+.gt-legal dd { margin: 0; font-weight: 700; }
+.gt-legal__note { margin: calc(3 * var(--u)) 0 0; font: 500 calc(12px * var(--s))/1.5 var(--font-body); color: var(--nes-hud); }
+.gt-legal__stamp {
+  position: absolute; top: calc(4 * var(--u)); right: calc(5 * var(--u));
+  padding: calc(1.5 * var(--u)) calc(3 * var(--u));
+  border: 3px solid var(--nes-red-dark); color: var(--nes-red-dark);
+  font: 900 calc(20px * var(--s))/1.2 var(--font-body);
+  transform: rotate(-10deg);
+  animation: gt-stamp .35s steps(4) .3s both;
+}
+
+/* ---------- SettingsModal ---------- */
+.gt-modal { --px-shade: var(--nes-gray); display: flex; flex-direction: column; gap: calc(5 * var(--u)); width: calc(520px * var(--s)); max-width: calc(100% - 2 * var(--u)); padding: calc(8 * var(--u)) calc(9 * var(--u)) calc(9 * var(--u)) calc(8 * var(--u)); color: var(--nes-ink); }
+.gt-modal__head { display: flex; align-items: center; gap: calc(3 * var(--u)); margin: 0; font: 400 calc(36px * var(--s))/1.2 var(--font-display); }
+.gt-modal__row { display: flex; align-items: center; justify-content: space-between; gap: calc(4 * var(--u)); font: 400 calc(24px * var(--s))/1.2 var(--font-display); }
+.gt-modal__actions { display: flex; flex-direction: column; gap: calc(3 * var(--u)); }
+
+/* ---------- 모션 ---------- */
+.gt-shake { animation: gt-shake .3s steps(6); }
+@keyframes gt-blink { 50% { opacity: 0; } }
+@keyframes gt-bob { 50% { transform: translateY(var(--u)); } }
+@keyframes gt-nudge { 50% { transform: translateX(var(--u)); } }
+@keyframes gt-pop { 0% { transform: scale(0); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
+@keyframes gt-stamp { 0% { transform: rotate(-10deg) scale(3); opacity: 0; } 100% { transform: rotate(-10deg) scale(1); opacity: 1; } }
+@keyframes gt-shake { 0%,100% { translate: 0 0; } 20% { translate: calc(-2 * var(--u)) var(--u); } 40% { translate: calc(2 * var(--u)) calc(-1 * var(--u)); } 60% { translate: calc(-1 * var(--u)) 0; } 80% { translate: var(--u) var(--u); } }
+@media (prefers-reduced-motion: reduce) {
+  .gt-ui *, .gt-popup, .gt-marker, .gt-legal__stamp, .gt-shake { animation: none !important; transition: none !important; }
+}
