@@ -1,0 +1,31 @@
+/* 골든타임 NES UI — tokens (design system tokens.json과 같은 값) */
+:root {
+  --nes-ink: #212529;
+  --nes-black: #000000;
+  --nes-hud: #2d2f3a;
+  --nes-white: #ffffff;
+  --nes-paper: #f4efe3;
+  --nes-paper-line: #b8b0a0;
+  --nes-gray: #d3d3d3;
+  --nes-gray-dark: #8c8f99;
+  --nes-blue: #209cee;
+  --nes-blue-dark: #006bb3;
+  --nes-green: #92cc41;
+  --nes-green-dark: #4aa52e;
+  --nes-yellow: #f7d51d;
+  --nes-yellow-dark: #e59400;
+  --nes-red: #e76e55;
+  --nes-red-dark: #ce372b;
+
+  --font-display: "Do Hyeon", "Galmuri11", sans-serif;
+  --font-num: "Press Start 2P", monospace;
+  --font-body: "Noto Sans KR", sans-serif;
+
+  --px-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-none: 0px;
+}
