@@ -34,7 +34,7 @@
   <span class="gt-legal__stamp">보상 제외</span>
 </article>
 ```
-도장이 찍히는 순간 `GoldenTimeUI.shake(popup)` + 효과음(쿼)을 같이 주면 효과가 큽니다.
+도장이 찍히는 순간 `GoldenTimeUI.shake(popup)` + 효과음(쿵)을 같이 주면 효과가 큽니다.
 
 ## 규칙
 - 이 카드에만 픽셀 폰트·픽셀 테두리를 쓰지 않습니다. 대비가 이 컴포넌트의 존재 이유입니다.
