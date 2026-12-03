@@ -155,11 +155,41 @@
   /* UI 배율: 1 = 원본, 2 = 1920 화면. 정수배만 쓰기 */
   function setScale(n, el) { (el || document.documentElement).style.setProperty("--s", String(Math.max(1, Math.round(n)))); }
 
+  /* 픽셀 도장: <canvas class="gt-legal__stamp" data-text="보상 제외"> 를 도트 고무도장처럼 그림 */
+  function renderStamp(cv) {
+    var text = cv.getAttribute("data-text") || "보상 제외";
+    var draw = function () {
+      var W = 70, H = 30, x, y, i;
+      cv.width = W; cv.height = H;
+      var ctx = cv.getContext("2d");
+      ctx.font = '700 12px "Galmuri11", "Do Hyeon", sans-serif';
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#000";
+      var tw = Math.round(ctx.measureText(text).width);
+      ctx.fillText(text, Math.round((W - tw) / 2), 20);
+      var img = ctx.getImageData(0, 0, W, H), d = img.data;
+      var on = new Uint8Array(W * H);
+      for (i = 0; i < W * H; i++) on[i] = d[i * 4 + 3] > 140 ? 1 : 0;
+      var rect = function (x0, y0, x1, y1) { for (x = x0; x <= x1; x++) { on[y0 * W + x] = 1; on[y1 * W + x] = 1; } for (y = y0; y <= y1; y++) { on[y * W + x0] = 1; on[y * W + x1] = 1; } };
+      rect(0, 0, W - 1, H - 1); rect(1, 1, W - 2, H - 2); rect(4, 4, W - 5, H - 5);
+      var seed = 7; var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      var worn = [[W * 0.15, 1], [W - 2, H * 0.75], [W * 0.6, H - 2]];
+      for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+        if (!on[y * W + x]) continue;
+        var edge = x < 6 || y < 6 || x > W - 7 || y > H - 7, p = edge ? 0.1 : 0.035;
+        if (edge) worn.forEach(function (w) { var dx = x - w[0], dy = y - w[1]; if (dx * dx + dy * dy < 30) p = 0.6; });
+        if (rnd() < p) on[y * W + x] = 0;
+      }
+      for (i = 0; i < W * H; i++) { d[i * 4] = 206; d[i * 4 + 1] = 55; d[i * 4 + 2] = 43; d[i * 4 + 3] = on[i] ? 255 : 0; }
+      ctx.clearRect(0, 0, W, H); ctx.putImageData(img, 0, 0);
+    };
+    if (document.fonts && document.fonts.load) document.fonts.load('700 12px "Galmuri11"').then(draw, draw); else draw();
+  }
+
   window.GoldenTimeUI = {
     ICONS: ICONS, iconSVG: iconSVG, mountIcons: mountIcons,
     formatTime: formatTime, setGoldenTime: setGoldenTime,
     initChoice: initChoice, typewrite: typewrite,
     settings: settings, shake: shake, open: open, close: close,
-    projectToScreen: projectToScreen, setScale: setScale
+    projectToScreen: projectToScreen, setScale: setScale, renderStamp: renderStamp
   };
 })();
