@@ -1,135 +1,360 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>골든타임 NES UI — 컴포넌트 데모</title>
-<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="nes-ui.css">
-<script src="nes-ui.js"></script>
-<style>body{margin:0;padding:32px;background:#f4f4f2;font-family:var(--font-body);color:var(--nes-ink)}
-.demo-sec{background:#fff;margin:0 0 24px;padding:24px;border:1px solid #ddd} .demo-sec h2{margin:0;font:400 28px var(--font-display)} .demo-sec p{margin:4px 0 12px;font-size:13px}</style>
-</head><body>
-<h1 style="font:400 48px var(--font-display);margin:0 0 8px">골든타임 NES UI</h1>
-<p style="margin:0 0 24px">컴포넌트 데모 · 규칙은 <a href="DESIGN_SYSTEM.md">DESIGN_SYSTEM.md</a></p>
-<section class="demo-sec"><h2>Icon</h2><p><a href="docs/Icon.md">docs/Icon.md</a></p>
-<div class="gt-ui" style="padding:16px;display:grid;grid-template-columns:repeat(8,1fr);gap:16px;font:500 12px/1.4 var(--font-body);color:var(--nes-hud)" id="icon-grid"></div>
-<script>
-  Object.keys(GoldenTimeUI.ICONS).forEach(function (k) {
-    var d = document.createElement("div");
-    d.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:6px";
-    d.innerHTML = '<i class="gt-icon gt-icon--36" style="color:var(--nes-ink)" data-gt-icon="' + k + '"></i><span>' + k + "</span>";
-    document.getElementById("icon-grid").appendChild(d);
-  });
-</script>
-</section>
-<section class="demo-sec"><h2>Button</h2><p><a href="docs/Button.md">docs/Button.md</a></p>
-<div class="gt-ui" style="padding:20px;display:flex;flex-direction:column;gap:20px">
-  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
-    <button class="gt-px gt-btn"><i class="gt-icon" data-gt-icon="home"></i><span>메인으로</span></button>
-    <button class="gt-px gt-btn gt-btn--primary"><i class="gt-icon" data-gt-icon="retry"></i><span>다시 도전하기</span></button>
-    <button class="gt-px gt-btn gt-btn--success"><i class="gt-icon" data-gt-icon="cursor"></i><span>계속하기</span></button>
-    <button class="gt-px gt-btn gt-btn--warning"><i class="gt-icon" data-gt-icon="car"></i><span>바로 나가서 차를 뺀다</span></button>
-    <button class="gt-px gt-btn gt-btn--error"><i class="gt-icon" data-gt-icon="x"></i><span>포기하기</span></button>
-  </div>
-  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
-    <button class="gt-px gt-btn gt-btn--primary is-pressed"><i class="gt-icon" data-gt-icon="retry"></i><span>Pressed</span></button>
-    <button class="gt-px gt-btn gt-btn--primary" disabled><i class="gt-icon" data-gt-icon="retry"></i><span>Disabled</span></button>
-    <button class="gt-px gt-btn"><span>아이콘 없이</span></button>
-  </div>
-</div>
-</section>
-<section class="demo-sec"><h2>IconButton</h2><p><a href="docs/IconButton.md">docs/IconButton.md</a></p>
-<div class="gt-ui" style="padding:20px;display:flex;gap:24px;align-items:center">
-  <button class="gt-px gt-icon-btn" aria-label="설정"><i class="gt-icon" data-gt-icon="gear"></i></button>
-  <button class="gt-px gt-icon-btn" aria-label="일시정지"><i class="gt-icon" data-gt-icon="pause"></i></button>
-  <button class="gt-px gt-icon-btn" aria-label="소리"><i class="gt-icon" data-gt-icon="sound"></i></button>
-</div>
-</section>
-<section class="demo-sec"><h2>Toggle</h2><p><a href="docs/Toggle.md">docs/Toggle.md</a></p>
-<div class="gt-ui" style="padding:20px;display:flex;gap:24px;align-items:center">
-  <button class="gt-px gt-toggle" aria-pressed="true" data-setting="bgm">ON</button>
-  <button class="gt-px gt-toggle" aria-pressed="false" data-setting="shake">OFF</button>
-</div>
-</section>
-<section class="demo-sec"><h2>GoldenTimeHUD</h2><p><a href="docs/GoldenTimeHUD.md">docs/GoldenTimeHUD.md</a></p>
-<div class="gt-ui" style="padding:16px;display:flex;flex-direction:column;gap:12px;align-items:flex-start" id="hud-list">
-  <div class="gt-px gt-hud"><i class="gt-icon" data-gt-icon="clock"></i><span class="gt-hud__label">골든타임</span><div class="gt-gauge"><div class="gt-gauge__track"><div class="gt-gauge__fill"></div></div></div><span class="gt-hud__time">03:00</span></div>
-  <div class="gt-px gt-hud"><i class="gt-icon" data-gt-icon="clock"></i><span class="gt-hud__label">골든타임</span><div class="gt-gauge"><div class="gt-gauge__track"><div class="gt-gauge__fill"></div></div></div><span class="gt-hud__time">03:00</span></div>
-  <div class="gt-px gt-hud"><i class="gt-icon" data-gt-icon="clock"></i><span class="gt-hud__label">골든타임</span><div class="gt-gauge"><div class="gt-gauge__track"><div class="gt-gauge__fill"></div></div></div><span class="gt-hud__time">03:00</span></div>
-  <div class="gt-px gt-hud"><i class="gt-icon" data-gt-icon="clock"></i><span class="gt-hud__label">골든타임</span><div class="gt-gauge"><div class="gt-gauge__track"><div class="gt-gauge__fill"></div></div></div><span class="gt-hud__time">03:00</span></div>
-  <p style="margin:4px 0 0;font:500 13px/1.4 var(--font-body);color:var(--nes-hud)">위: 상태 4종 / 아래: 60초 실시간 감소 데모</p>
-  <div class="gt-px gt-hud"><i class="gt-icon" data-gt-icon="clock"></i><span class="gt-hud__label">골든타임</span><div class="gt-gauge"><div class="gt-gauge__track"><div class="gt-gauge__fill"></div></div></div><span class="gt-hud__time">03:00</span></div>
-</div>
-<script>
-  var huds = document.querySelectorAll("#hud-list .gt-hud");
-  [[180,180],[105,180],[42,180],[0,180]].forEach(function (v, i) { GoldenTimeUI.setGoldenTime(huds[i], v[0], v[1]); });
-  var live = huds[4], t = 60;
-  GoldenTimeUI.setGoldenTime(live, t, 60);
-  setInterval(function () { t = t <= 0 ? 60 : t - 1; GoldenTimeUI.setGoldenTime(live, t, 60); }, 250);
-</script>
-</section>
-<section class="demo-sec"><h2>ItemButton</h2><p><a href="docs/ItemButton.md">docs/ItemButton.md</a></p>
-<div class="gt-ui" style="padding:28px 20px 20px;display:flex;gap:28px;align-items:flex-start">
-  <button class="gt-px gt-item"><i class="gt-icon" data-gt-icon="megaphone"></i>확성기<span class="gt-item__badge">x2</span></button>
-  <button class="gt-px gt-item gt-item--force"><i class="gt-icon" data-gt-icon="hammer"></i>강제처분<span class="gt-item__badge">x2</span></button>
-  <button class="gt-px gt-item" disabled><i class="gt-icon" data-gt-icon="megaphone"></i>확성기<span class="gt-item__badge">x0</span></button>
-  <button class="gt-px gt-item gt-item--force" disabled><i class="gt-icon" data-gt-icon="hammer"></i>강제처분<span class="gt-item__badge">x0</span></button>
-</div>
-</section>
-<section class="demo-sec"><h2>MyCarMarker</h2><p><a href="docs/MyCarMarker.md">docs/MyCarMarker.md</a></p>
-<div class="gt-ui" style="padding:20px">
-  <div class="gt-marker"><div class="gt-px gt-marker__tag"><span class="gt-marker__title">MY CAR</span><span class="gt-marker__plate">1234</span></div><i class="gt-icon" data-gt-icon="arrowdown"></i></div>
-</div>
-</section>
-<section class="demo-sec"><h2>SpeechBubble</h2><p><a href="docs/SpeechBubble.md">docs/SpeechBubble.md</a></p>
-<div class="gt-ui" style="padding:20px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
-  <div class="gt-px gt-bubble"><div><span class="gt-bubble__speaker">소방관</span>단 5분의 불법주차, 누군가에겐 골든타임의 벽이 됩니다!</div></div>
-  <div class="gt-px gt-bubble gt-bubble--megaphone"><i class="gt-icon" data-gt-icon="megaphone"></i><div>여기 1234 차주분!<br><em>소방차</em>가 지나가야 합니다.<br>차량 좀 빼주세요!</div></div>
-</div>
-</section>
-<section class="demo-sec"><h2>DialogBox</h2><p><a href="docs/DialogBox.md">docs/DialogBox.md</a></p>
-<div class="gt-ui" style="padding:20px;background:var(--nes-hud)">
-  <div class="gt-px gt-dialog"><span class="gt-dialog__name">나</span><p class="gt-dialog__text" id="dlg-line"></p><i class="gt-icon gt-dialog__next" data-gt-icon="arrowdown"></i></div>
-</div>
-<script>
-  (function loop() {
-    GoldenTimeUI.typewrite(document.getElementById("dlg-line"), "주차할 곳이 마땅히 없네... 잠깐이면 되니까 그냥 여기 세워두자.", 24)
-      .then(function () { setTimeout(loop, 2500); });
-  })();
-</script>
-</section>
-<section class="demo-sec"><h2>ChoicePanel</h2><p><a href="docs/ChoicePanel.md">docs/ChoicePanel.md</a></p>
-<div class="gt-ui" style="padding:20px;background:var(--nes-hud)">
-  <div class="gt-px gt-choice" role="listbox" tabindex="0" id="choice">
-    <p class="gt-choice__q">어떻게 하시겠습니까?</p>
-    <div class="gt-choice__option" role="option" aria-selected="true" data-value="exit"><i class="gt-icon gt-choice__cursor" data-gt-icon="cursor"></i><button class="gt-px gt-btn" tabindex="-1"><i class="gt-icon" data-gt-icon="car"></i><span>바로 나가서 차를 뺀다</span></button></div>
-    <div class="gt-choice__option" role="option" aria-selected="false" data-value="wait"><i class="gt-icon gt-choice__cursor" data-gt-icon="cursor"></i><button class="gt-px gt-btn" tabindex="-1"><i class="gt-icon" data-gt-icon="coffee"></i><span>커피를 계속 기다린다</span></button></div>
-  </div>
-</div>
-<script>GoldenTimeUI.initChoice(document.getElementById("choice"), function () {});</script>
-</section>
-<section class="demo-sec"><h2>ResultPopup</h2><p><a href="docs/ResultPopup.md">docs/ResultPopup.md</a></p>
-<div class="gt-ui" style="display:grid;grid-template-columns:1fr 1fr">
-  <div class="gt-overlay gt-overlay--inline"><section class="gt-px gt-popup" style="--s:.75"><div class="gt-px gt-popup__badge"><i class="gt-icon" data-gt-icon="check"></i></div><h2 class="gt-popup__title">작전 성공!</h2><p class="gt-popup__sub">소방차가 화재 현장에 도착했습니다.</p><div class="gt-px gt-stats"><div class="gt-stats__row"><i class="gt-icon" data-gt-icon="clock"></i><span class="gt-stats__label">남은 골든타임</span><span class="gt-stats__value gt-stats__value--good">02:36</span></div><div class="gt-stats__row"><i class="gt-icon" data-gt-icon="car"></i><span class="gt-stats__label">내 불법주차로 지연된 시간</span><span class="gt-stats__value gt-stats__value--bad">+01:12</span></div></div><p class="gt-popup__msg">차를 빼는 동안에도 불길은 번지고 있었습니다.</p><div class="gt-popup__actions"><button class="gt-px gt-btn"><i class="gt-icon" data-gt-icon="home"></i><span>메인으로</span></button><button class="gt-px gt-btn gt-btn--success"><i class="gt-icon" data-gt-icon="retry"></i><span>다시 도전하기</span></button></div></section></div>
-  <div class="gt-overlay gt-overlay--inline"><section class="gt-px gt-popup gt-popup--fail" style="--s:.75"><div class="gt-px gt-popup__badge"><i class="gt-icon" data-gt-icon="x"></i></div><h2 class="gt-popup__title">작전 실패!</h2><p class="gt-popup__sub">소방차의 출동이 크게 지연되어 화재가 더 번졌습니다.</p><div class="gt-px gt-stats"><div class="gt-stats__row"><i class="gt-icon" data-gt-icon="clock"></i><span class="gt-stats__label">남은 골든타임</span><span class="gt-stats__value gt-stats__value--bad">00:00</span></div><div class="gt-stats__row"><i class="gt-icon" data-gt-icon="car"></i><span class="gt-stats__label">내 불법주차로 지연된 시간</span><span class="gt-stats__value gt-stats__value--bad">+04:27</span></div></div><p class="gt-popup__msg">그 몇 분이 누군가의 골든타임이었습니다.</p><div class="gt-popup__actions"><button class="gt-px gt-btn"><i class="gt-icon" data-gt-icon="home"></i><span>메인으로</span></button><button class="gt-px gt-btn gt-btn--primary"><i class="gt-icon" data-gt-icon="retry"></i><span>다시 도전하기</span></button></div></section></div>
-  <div class="gt-overlay gt-overlay--inline"><section class="gt-px gt-popup gt-popup--timeover" style="--s:.75"><div class="gt-px gt-popup__badge"><i class="gt-icon" data-gt-icon="clock"></i></div><h2 class="gt-popup__title">골든타임 초과!</h2><p class="gt-popup__sub">소방차의 출동이 지연되었습니다.</p><div class="gt-popup__actions"><button class="gt-px gt-btn"><i class="gt-icon" data-gt-icon="home"></i><span>메인으로</span></button><button class="gt-px gt-btn gt-btn--primary"><i class="gt-icon" data-gt-icon="retry"></i><span>다시 도전하기</span></button></div></section></div>
-  <div class="gt-overlay gt-overlay--inline"><section class="gt-px gt-popup gt-popup--easteregg" style="--s:.75"><div class="gt-px gt-popup__badge"><i class="gt-icon" data-gt-icon="warning"></i></div><h2 class="gt-popup__title">쾅! 내 차가 부서졌다</h2><p class="gt-popup__sub">비켜주지 않은 내 차를 소방차가 밀고 지나갔어요.</p><article class="gt-legal"><h3 class="gt-legal__title">손실보상 결과 통지서</h3><dl><dt>차량번호</dt><dd>12가 1234</dd><dt>처분 근거</dt><dd>「소방기본법」 제25조 제3항 (강제처분)</dd><dt>보상 여부</dt><dd>제49조의2에 따라 보상 제외</dd><dt>수리비</dt><dd>전액 차주 부담</dd></dl><p class="gt-legal__note">긴급 출동을 방해한 불법 주정차 차량은 강제처분 시 손실보상을 받을 수 없습니다.</p><span class="gt-legal__stamp">보상 제외</span></article><div class="gt-popup__actions"><button class="gt-px gt-btn gt-btn--primary"><i class="gt-icon" data-gt-icon="retry"></i><span>다시 하기</span></button></div></section></div>
-</div>
-</section>
-<section class="demo-sec"><h2>LegalCard</h2><p><a href="docs/LegalCard.md">docs/LegalCard.md</a></p>
-<div class="gt-ui" style="padding:20px"><article class="gt-legal"><h3 class="gt-legal__title">손실보상 결과 통지서</h3><dl><dt>차량번호</dt><dd>12가 1234</dd><dt>처분 근거</dt><dd>「소방기본법」 제25조 제3항 (강제처분)</dd><dt>보상 여부</dt><dd>제49조의2에 따라 보상 제외</dd><dt>수리비</dt><dd>전액 차주 부담</dd></dl><p class="gt-legal__note">긴급 출동을 방해한 불법 주정차 차량은 강제처분 시 손실보상을 받을 수 없습니다.</p><span class="gt-legal__stamp">보상 제외</span></article></div>
-</section>
-<section class="demo-sec"><h2>SettingsModal</h2><p><a href="docs/SettingsModal.md">docs/SettingsModal.md</a></p>
-<div class="gt-ui gt-overlay gt-overlay--inline" style="padding-top:28px">
-  <section class="gt-px gt-modal" role="dialog" aria-labelledby="pause-title">
-    <h2 class="gt-modal__head" id="pause-title"><i class="gt-icon gt-icon--36" data-gt-icon="pause"></i>일시정지</h2>
-    <div class="gt-modal__row"><span>배경음악</span><button class="gt-px gt-toggle" data-setting="bgm">ON</button></div>
-    <div class="gt-modal__row"><span>효과음</span><button class="gt-px gt-toggle" data-setting="sfx">ON</button></div>
-    <div class="gt-modal__row"><span>화면 흔들림</span><button class="gt-px gt-toggle" data-setting="shake">ON</button></div>
-    <div class="gt-modal__actions">
-      <button class="gt-px gt-btn gt-btn--success gt-btn--block"><i class="gt-icon" data-gt-icon="cursor"></i><span>계속하기</span></button>
-      <button class="gt-px gt-btn gt-btn--block"><i class="gt-icon" data-gt-icon="retry"></i><span>다시하기</span></button>
-      <button class="gt-px gt-btn gt-btn--block"><i class="gt-icon" data-gt-icon="home"></i><span>처음으로</span></button>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>119 Rush Hour Components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="nes-ui.css">
+<style>
+/* VOICE: 밤의 동네를 지키는 8비트 게임 매뉴얼
+   IDEA: 노을 진 도트 도시 위에 띄운 게임 메뉴 창들
+   PICTURE: 별이 깜빡이는 도트 하늘, 창문 불 켜진 빌딩, 길 위의 소방차
+   COLOUR and TYPE: 밤 보라·노을 주황 하늘 + NES 원색 패널 / Do Hyeon, Press Start 2P, Noto Sans KR
+   LAYOUT: 큰 픽셀 타이틀 → 카테고리 창마다 컴포넌트 카드 격자 */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#1b1636;color:var(--nes-ink);font:16px/1.6 var(--font-body);overflow-x:clip}
+#sky{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:0}
+main{position:relative;z-index:1;max-width:1640px;margin:0 auto;padding:clamp(24px,5vw,64px) max(4vw,14px) 120px}
+
+/* 타이틀 */
+.big-title{margin:clamp(48px,11vh,130px) 0 clamp(64px,10vh,110px);text-align:center;font:400 clamp(26px,6.2vw,80px)/1.25 var(--font-num);color:#fff;letter-spacing:0;
+  -webkit-font-smoothing:none;font-smooth:never;
+  text-shadow:.05em 0 0 var(--nes-ink),-.05em 0 0 var(--nes-ink),0 .05em 0 var(--nes-ink),0 -.05em 0 var(--nes-ink),.05em .05em 0 var(--nes-ink),-.05em -.05em 0 var(--nes-ink),.05em -.05em 0 var(--nes-ink),-.05em .05em 0 var(--nes-ink),
+   .1em .1em 0 var(--nes-red-dark),.15em .15em 0 var(--nes-red-dark),.2em .2em 0 var(--nes-ink)}
+.big-title span{display:block;margin-top:.45em;font-size:.78em;color:var(--nes-yellow)}
+
+/* 카테고리 창 */
+.cat{--px-shade:var(--nes-gray);margin:0 0 72px;padding:64px 40px 40px}
+.cat-title{position:absolute;top:-30px;left:24px;margin:0;display:flex;align-items:center;gap:12px}
+.cat-title span{--px-fill:var(--nes-red);--px-shade:var(--nes-red-dark);padding:10px 26px 12px;font:400 clamp(30px,3.4vw,44px)/1.1 var(--font-display);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:32px}
+.card{display:grid;grid-template-rows:auto 1fr auto;border:4px solid var(--nes-ink);background:#fff;box-shadow:6px 6px 0 rgba(33,37,41,.18)}
+.card.wide{grid-column:1/-1}
+.card > h3{margin:0;padding:14px 20px;border-bottom:4px solid var(--nes-ink);font:400 30px/1.2 var(--font-display)}
+.stage{overflow-x:auto;padding:40px 28px;min-height:200px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center;
+  background:var(--nes-paper) radial-gradient(circle,rgba(33,37,41,.12) 1.2px,transparent 1.6px) 0 0/12px 12px}
+.stage.dark{background:var(--nes-hud) radial-gradient(circle,rgba(255,255,255,.08) 1.2px,transparent 1.6px) 0 0/12px 12px}
+.stage.col{flex-direction:column;align-items:flex-start}
+
+/* 작은 부품은 크게 */
+@media(min-width:900px){.stage>.gt-icon-btn,.stage>.gt-toggle,.stage>.gt-marker{--s:1.5}#buttons .stage.col .gt-btn{--s:1.25}.stage>.gt-bubble{--s:1.5}.stage .gt-choice,.stage .gt-dialog{--s:1.25}}
+.stage.items{display:grid;grid-template-columns:repeat(2,max-content);gap:44px 48px;padding:56px 40px 40px;justify-content:center}
+@media(min-width:900px){.stage.items .gt-item{--s:1.5}}
+#overlay .gt-modal{animation:gt-pop .32s steps(6) both}
+/* 기초 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:14px;width:100%}
+.sw{display:grid;gap:6px;justify-items:center;text-align:center}
+.sw i{display:block;width:56px;height:56px;border:4px solid var(--nes-ink);box-shadow:inset -4px -4px 0 rgba(0,0,0,.12)}
+.sw b{font:400 16px/1.2 var(--font-display)}
+.sw span{font:400 8px/1.4 var(--font-num);color:var(--nes-hud)}
+.types{display:grid;gap:18px;width:100%}
+.ty{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:24px;min-height:44px;padding-bottom:14px;border-bottom:2px dashed rgba(33,37,41,.15)}
+.ty:last-child{border-bottom:0;padding-bottom:0}
+.ty small{white-space:nowrap;text-align:left;font:400 10px/1 var(--font-num);color:var(--nes-gray-dark)}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px;width:100%}
+.icn{--px-shade:var(--nes-gray);display:grid;justify-items:center;gap:6px;padding:12px 4px 14px;font:400 16px/1.2 var(--font-display)}
+
+@media(max-width:640px){#huds .gt-hud{--s:.55}}
+@media(min-width:1100px){#huds .gt-hud{--s:1.25}}
+@media(max-width:760px){.cat{padding:56px 14px 22px}.stage{padding:20px 10px}.card > h3{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main class="gt-ui">
+
+  <h1 class="big-title">119 RUSH HOUR<span>COMPONENTS</span></h1>
+
+  <!-- 01 기초 -->
+  <section class="gt-px cat" id="basics">
+    <h2 class="cat-title"><span class="gt-px">기초</span></h2>
+    <div class="grid">
+      <article class="card wide"><h3>색상 팔레트</h3><div class="stage"><div class="swatches" id="swatches"></div></div></article>
+      <article class="card"><h3>글자 스타일</h3>
+        <div class="stage"><div class="types">
+          <div class="ty"><small>DISPLAY 56</small><span class="gt-t-title" style="color:var(--nes-green-dark)">작전 성공!</span></div>
+          <div class="ty"><small>LABEL 24</small><span class="gt-t-label">다시 도전하기</span></div>
+          <div class="ty"><small>BODY 18</small><span class="gt-t-body">소방차가 지나가야 합니다.</span></div>
+          <div class="ty"><small>CAPTION 14</small><span class="gt-t-caption">소방기본법 제25조 제3항</span></div>
+          <div class="ty"><small>NUMBER</small><span class="gt-t-num-l">01:45</span></div>
+        </div></div></article>
+      <article class="card"><h3>아이콘</h3><div class="stage"><div class="icons" id="icons"></div></div></article>
     </div>
   </section>
-</div>
-</section>
-<script>GoldenTimeUI.mountIcons(document); GoldenTimeUI.settings.bind(document);</script>
-</body></html>
+
+  <!-- 02 버튼 -->
+  <section class="gt-px cat" id="buttons">
+    <h2 class="cat-title"><span class="gt-px">버튼</span></h2>
+    <div class="grid">
+      <article class="card wide"><h3>기본 버튼</h3>
+        <div class="stage col">
+          <div style="display:flex;flex-wrap:wrap;gap:16px">
+            <button class="gt-px gt-btn"><i class="gt-icon" data-gt-icon="home"></i><span>메인으로</span></button>
+            <button class="gt-px gt-btn gt-btn--primary"><i class="gt-icon" data-gt-icon="retry"></i><span>다시 도전하기</span></button>
+            <button class="gt-px gt-btn gt-btn--success"><i class="gt-icon" data-gt-icon="cursor"></i><span>계속하기</span></button>
+            <button class="gt-px gt-btn gt-btn--warning"><i class="gt-icon" data-gt-icon="car"></i><span>바로 나가서 차를 뺀다</span></button>
+            <button class="gt-px gt-btn gt-btn--error"><i class="gt-icon" data-gt-icon="x"></i><span>포기하기</span></button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:16px">
+            <button class="gt-px gt-btn gt-btn--primary is-pressed"><i class="gt-icon" data-gt-icon="retry"></i><span>눌린 상태</span></button>
+            <button class="gt-px gt-btn gt-btn--primary" disabled><i class="gt-icon" data-gt-icon="retry"></i><span>비활성</span></button>
+            <button class="gt-px gt-btn"><span>아이콘 없이</span></button>
+          </div>
+        </div></article>
+      <article class="card"><h3>아이콘 버튼</h3>
+        <div class="stage">
+          <button class="gt-px gt-icon-btn" aria-label="설정"><i class="gt-icon" data-gt-icon="gear"></i></button>
+          <button class="gt-px gt-icon-btn" aria-label="일시정지"><i class="gt-icon" data-gt-icon="pause"></i></button>
+          <button class="gt-px gt-icon-btn" aria-label="소리"><i class="gt-icon" data-gt-icon="sound"></i></button>
+        </div></article>
+      <article class="card"><h3>토글</h3>
+        <div class="stage">
+          <button class="gt-px gt-toggle" aria-pressed="true" data-demo>ON</button>
+          <button class="gt-px gt-toggle" aria-pressed="false" data-demo>OFF</button>
+        </div></article>
+    </div>
+  </section>
+
+  <!-- 03 HUD -->
+  <section class="gt-px cat" id="hud">
+    <h2 class="cat-title"><span class="gt-px">게임 HUD</span></h2>
+    <div class="grid">
+      <article class="card wide"><h3>골든타임 게이지</h3>
+        <div class="stage col" id="huds"></div>
+        </article>
+      <article class="card"><h3>아이템 버튼</h3>
+        <div class="stage items">
+          <button class="gt-px gt-item"><i class="gt-icon" data-gt-icon="megaphone"></i>확성기<span class="gt-item__badge">x2</span></button>
+          <button class="gt-px gt-item gt-item--force"><i class="gt-icon" data-gt-icon="hammer"></i>강제처분<span class="gt-item__badge">x2</span></button>
+          <button class="gt-px gt-item" disabled><i class="gt-icon" data-gt-icon="megaphone"></i>확성기<span class="gt-item__badge">x0</span></button>
+          <button class="gt-px gt-item gt-item--force" disabled><i class="gt-icon" data-gt-icon="hammer"></i>강제처분<span class="gt-item__badge">x0</span></button>
+        </div></article>
+      <article class="card"><h3>내 차 마커</h3>
+        <div class="stage">
+          <div class="gt-marker"><div class="gt-px gt-marker__tag"><span class="gt-marker__title">MY CAR</span><span class="gt-marker__plate">1234</span></div><i class="gt-icon" data-gt-icon="arrowdown"></i></div>
+        </div></article>
+    </div>
+  </section>
+
+  <!-- 04 대화 -->
+  <section class="gt-px cat" id="talk">
+    <h2 class="cat-title"><span class="gt-px">대화</span></h2>
+    <div class="grid">
+      <article class="card"><h3>소방관 말풍선</h3>
+        <div class="stage"><div class="gt-px gt-bubble"><div><span class="gt-bubble__speaker">소방관</span>단 5분의 불법주차, 누군가에겐 골든타임의 벽이 됩니다!</div></div></div>
+        </article>
+      <article class="card"><h3>확성기 말풍선</h3>
+        <div class="stage"><div class="gt-px gt-bubble gt-bubble--megaphone"><i class="gt-icon" data-gt-icon="megaphone"></i><div>여기 1234 차주분!<br><em>소방차</em>가 지나가야 합니다.<br>차량 좀 빼주세요!</div></div></div>
+        </article>
+      <article class="card wide"><h3>대사창</h3>
+        <div class="stage dark"><div class="gt-px gt-dialog"><span class="gt-dialog__name">나</span><p class="gt-dialog__text" id="line"></p><i class="gt-icon gt-dialog__next" data-gt-icon="arrowdown"></i></div></div>
+        </article>
+      <article class="card wide"><h3>선택지</h3>
+        <div class="stage dark">
+          <div class="gt-px gt-choice" role="listbox" tabindex="0" id="choice">
+            <p class="gt-choice__q">어떻게 하시겠습니까?</p>
+            <div class="gt-choice__option" role="option" aria-selected="true" data-value="exit"><i class="gt-icon gt-choice__cursor" data-gt-icon="cursor"></i><button class="gt-px gt-btn" tabindex="-1"><i class="gt-icon" data-gt-icon="car"></i><span>바로 나가서 차를 뺀다</span></button></div>
+            <div class="gt-choice__option" role="option" aria-selected="false" data-value="wait"><i class="gt-icon gt-choice__cursor" data-gt-icon="cursor"></i><button class="gt-px gt-btn" tabindex="-1"><i class="gt-icon" data-gt-icon="coffee"></i><span>커피를 계속 기다린다</span></button></div>
+          </div>
+        </div></article>
+    </div>
+  </section>
+
+  <!-- 05 오버레이 -->
+  <section class="gt-px cat" id="overlay">
+    <h2 class="cat-title"><span class="gt-px">오버레이</span></h2>
+    <div class="grid">
+      <article class="card wide"><h3>결과 팝업</h3>
+        <div class="stage" style="background:rgba(0,0,0,.55);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:72px 40px;padding:80px 40px 48px">
+          <section class="gt-px gt-popup" style="--s:1;max-width:none;width:auto">
+            <div class="gt-px gt-popup__badge"><i class="gt-icon" data-gt-icon="check"></i></div>
+            <h2 class="gt-popup__title">작전 성공!</h2><p class="gt-popup__sub">소방차가 화재 현장에 도착했습니다.</p>
+            <div class="gt-px gt-stats"><div class="gt-stats__row"><i class="gt-icon" data-gt-icon="clock"></i><span class="gt-stats__label">남은 골든타임</span><span class="gt-stats__value gt-stats__value--good">02:36</span></div><div class="gt-stats__row"><i class="gt-icon" data-gt-icon="car"></i><span class="gt-stats__label">내 불법주차로 지연된 시간</span><span class="gt-stats__value gt-stats__value--bad">+01:12</span></div></div>
+            <p class="gt-popup__msg">차를 빼는 동안에도 불길은 번지고 있었습니다.</p>
+            <div class="gt-popup__actions"><button class="gt-px gt-btn"><i class="gt-icon" data-gt-icon="home"></i><span>메인으로</span></button><button class="gt-px gt-btn gt-btn--success"><i class="gt-icon" data-gt-icon="retry"></i><span>다시 도전하기</span></button></div>
+          </section>
+          <section class="gt-px gt-popup gt-popup--fail" style="--s:1;max-width:none;width:auto">
+            <div class="gt-px gt-popup__badge"><i class="gt-icon" data-gt-icon="x"></i></div>
+            <h2 class="gt-popup__title">작전 실패!</h2><p class="gt-popup__sub">소방차의 출동이 크게 지연되어 화재가 더 번졌습니다.</p>
+            <div class="gt-px gt-stats"><div class="gt-stats__row"><i class="gt-icon" data-gt-icon="clock"></i><span class="gt-stats__label">남은 골든타임</span><span class="gt-stats__value gt-stats__value--bad">00:00</span></div><div class="gt-stats__row"><i class="gt-icon" data-gt-icon="car"></i><span class="gt-stats__label">내 불법주차로 지연된 시간</span><span class="gt-stats__value gt-stats__value--bad">+04:27</span></div></div>
+            <p class="gt-popup__msg">그 몇 분이 누군가의 골든타임이었습니다.</p>
+            <div class="gt-popup__actions"><button class="gt-px gt-btn"><i class="gt-icon" data-gt-icon="home"></i><span>메인으로</span></button><button class="gt-px gt-btn gt-btn--primary"><i class="gt-icon" data-gt-icon="retry"></i><span>다시 도전하기</span></button></div>
+          </section>
+          <section class="gt-px gt-popup gt-popup--timeover" style="--s:1;max-width:none;width:auto;align-self:start">
+            <div class="gt-px gt-popup__badge"><i class="gt-icon" data-gt-icon="clock"></i></div>
+            <h2 class="gt-popup__title">골든타임 초과!</h2><p class="gt-popup__sub">소방차의 출동이 지연되었습니다.</p>
+            <div class="gt-popup__actions"><button class="gt-px gt-btn"><i class="gt-icon" data-gt-icon="home"></i><span>메인으로</span></button><button class="gt-px gt-btn gt-btn--primary"><i class="gt-icon" data-gt-icon="retry"></i><span>다시 도전하기</span></button></div>
+          </section>
+          <section class="gt-px gt-popup gt-popup--easteregg" style="--s:1;max-width:none;width:auto">
+            <div class="gt-px gt-popup__badge"><i class="gt-icon" data-gt-icon="warning"></i></div>
+            <h2 class="gt-popup__title">쾅! 내 차가 부서졌다</h2><p class="gt-popup__sub">비켜주지 않은 내 차를 소방차가 밀고 지나갔어요.</p>
+            <div class="gt-popup__actions"><button class="gt-px gt-btn gt-btn--primary"><i class="gt-icon" data-gt-icon="retry"></i><span>다시 하기</span></button></div>
+          </section>
+        </div></article>
+      <article class="card wide"><h3>법령 카드</h3>
+        <div class="stage">
+          <article class="gt-px gt-legal" style="--s:1.5">
+            <h3 class="gt-legal__title">손실보상 결과 통지서</h3>
+            <dl class="gt-legal__list">
+              <dt>차량번호</dt><dd>12가 1234</dd>
+              <dt>처분 근거</dt><dd>소방기본법 제25조 제3항</dd>
+              <dt>보상 여부</dt><dd>보상 제외</dd>
+            </dl>
+            <div class="gt-legal__cost"><span>차주 부담 수리비</span><strong>2,760,000<em>원</em></strong></div>
+            <p class="gt-px gt-legal__note"><i class="gt-icon" data-gt-icon="warning"></i><span>긴급 출동을 방해한 불법 주정차 차량은 강제처분 시 손실보상을 받을 수 없습니다.</span></p>
+            <canvas class="gt-legal__stamp" data-text="보상 제외" role="img" aria-label="보상 제외 도장"></canvas>
+          </article>
+        </div></article>
+      <article class="card wide"><h3>설정창</h3>
+        <div class="stage" style="background:rgba(0,0,0,.55);padding:48px 18px">
+          <section class="gt-px gt-modal" style="--s:1.25">
+            <h2 class="gt-modal__head"><i class="gt-icon gt-icon--36" data-gt-icon="pause"></i>일시정지</h2>
+            <div class="gt-modal__row"><span>배경음악</span><button class="gt-px gt-toggle" data-setting="bgm">ON</button></div>
+            <div class="gt-modal__row"><span>효과음</span><button class="gt-px gt-toggle" data-setting="sfx">ON</button></div>
+            <div class="gt-modal__row"><span>화면 흔들림</span><button class="gt-px gt-toggle" data-setting="shake">ON</button></div>
+            <div class="gt-modal__actions">
+              <button class="gt-px gt-btn gt-btn--success gt-btn--block"><i class="gt-icon" data-gt-icon="cursor"></i><span>계속하기</span></button>
+              <button class="gt-px gt-btn gt-btn--block"><i class="gt-icon" data-gt-icon="retry"></i><span>다시하기</span></button>
+              <button class="gt-px gt-btn gt-btn--block"><i class="gt-icon" data-gt-icon="home"></i><span>처음으로</span></button>
+            </div>
+          </section>
+        </div></article>
+    </div>
+  </section>
+</main>
+
+<script src="nes-ui.js"></script>
+<script>
+{
+  const UI = window.GoldenTimeUI;
+
+  /* 색상 (한글 이름) */
+  const COLORS = [['잉크','ink'],['검정','black'],['HUD 남색','hud'],['흰색','white'],['종이','paper'],['종이 선','paper-line'],['회색','gray'],['진회색','gray-dark'],
+    ['파랑','blue'],['진파랑','blue-dark'],['초록','green'],['진초록','green-dark'],['노랑','yellow'],['진노랑','yellow-dark'],['빨강','red'],['진빨강','red-dark']];
+  document.getElementById('swatches').innerHTML = COLORS.map(([ko, k]) => {
+    const hex = getComputedStyle(document.documentElement).getPropertyValue('--nes-' + k).trim().toUpperCase();
+    return `<div class="sw"><i style="background:var(--nes-${k})"></i><b>${ko}</b><span>${hex}</span></div>`;
+  }).join('');
+
+  /* 아이콘 (한글 이름) */
+  const ICON_KO = { clock:'시계', megaphone:'확성기', hammer:'망치', home:'집', retry:'다시', check:'체크', x:'엑스', warning:'경고',
+    gear:'톱니', fire:'불꽃', coffee:'커피', cursor:'커서', car:'자동차', sound:'소리', pause:'일시정지', arrowdown:'아래 화살표' };
+  document.getElementById('icons').innerHTML = Object.keys(UI.ICONS).map(k =>
+    `<div class="gt-px icn"><i class="gt-icon gt-icon--36" data-gt-icon="${k}"></i>${ICON_KO[k] || k}</div>`).join('');
+
+  /* 골든타임 게이지 4단계 + 실시간 */
+  const hudBox = document.getElementById('huds');
+  const hudHTML = '<div class="gt-px gt-hud"><i class="gt-icon" data-gt-icon="clock"></i><span class="gt-hud__label">골든타임</span><div class="gt-gauge"><div class="gt-gauge__track"><div class="gt-gauge__fill"></div></div></div><span class="gt-hud__time">03:00</span></div>';
+  const labels = ['안전', '주의', '위험', '초과', '실시간'];
+  [[180,180],[105,180],[42,180],[0,180],[60,60]].forEach((v, i) => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:14px;flex-wrap:wrap';
+    row.innerHTML = `<span style="width:72px;font:400 18px/1 var(--font-display);color:var(--nes-hud)">${labels[i]}</span>` + hudHTML;
+    hudBox.appendChild(row);
+    UI.setGoldenTime(row.querySelector('.gt-hud'), v[0], v[1]);
+  });
+  const live = hudBox.lastChild.querySelector('.gt-hud'); let t = 60;
+  setInterval(() => { t = t <= 0 ? 60 : t - 1; UI.setGoldenTime(live, t, 60); }, 300);
+
+  UI.mountIcons(document);
+  document.querySelectorAll('.gt-legal__stamp').forEach(UI.renderStamp);
+  /* 오버레이 등장 연출 반복 재생 */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const replay = el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; };
+    const loopTargets = [...document.querySelectorAll('#overlay .gt-popup, #overlay .gt-legal__stamp, #overlay .gt-modal')];
+    setInterval(() => loopTargets.forEach((el, i) => setTimeout(() => replay(el), i * 140)), 3200);
+  }
+  UI.settings.bind(document);
+  UI.initChoice(document.getElementById('choice'), () => {});
+  document.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.textContent = on ? 'ON' : 'OFF'; });
+  const line = document.getElementById('line');
+  (function loop() { UI.typewrite(line, '주차할 곳이 마땅히 없네... 잠깐이면 되니까 그냥 여기 세워두자.', 22).then(() => setTimeout(loop, 2600)); })();
+
+  /* 배경: 노을 진 도트 도시 */
+  const cv = document.getElementById('sky'), ctx = cv.getContext('2d'), P = 4;
+  const SKY = ['#1b1636','#211a44','#2a1f52','#36255e','#472b68','#5c3170','#753772','#91406f','#ad4c69','#c85d62','#de745a','#ef9356'];
+  let W, H, stars = [], base;
+  function rnd(a) { let x = Math.sin(a * 99.13) * 43758.5; return x - Math.floor(x); }
+  function build() {
+    W = Math.ceil(innerWidth / P); H = Math.ceil(innerHeight / P); cv.width = W; cv.height = H;
+    const off = document.createElement('canvas'); off.width = W; off.height = H; const o = off.getContext('2d');
+    const band = H * 0.72 / SKY.length;
+    SKY.forEach((c, i) => {
+      o.fillStyle = c; o.fillRect(0, Math.floor(i * band), W, Math.ceil(band) + 1);
+      if (i < SKY.length - 1) { o.fillStyle = SKY[i + 1]; const y = Math.floor((i + 1) * band) - 2; for (let x = 0; x < W; x += 2) { o.fillRect(x + (y % 2), y, 1, 1); o.fillRect(x + ((y + 1) % 2), y + 1, 1, 1); } }
+    });
+    o.fillStyle = SKY[SKY.length - 1]; o.fillRect(0, Math.floor(H * 0.72), W, H);
+    const mx = Math.floor(W * 0.92), my = Math.floor(H * 0.07), r = 8;
+    for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r) { o.fillStyle = (x + 3) ** 2 + (y - 2) ** 2 < 6 || (x - 3) ** 2 + (y + 3) ** 2 < 3 ? '#d8d0bf' : '#f4efe3'; o.fillRect(mx + x, my + y, 1, 1); }
+    stars = Array.from({ length: Math.floor(W * H / 260) }, (_, i) => ({ x: Math.floor(rnd(i + 1) * W), y: Math.floor(rnd(i + 7) * H * 0.55), b: rnd(i + 3) > 0.85 }));
+    const skyline = (seed, top, col, win) => {
+      let x = 0, i = 0;
+      while (x < W) {
+        const bw = 8 + Math.floor(rnd(seed + i) * 16), bh = Math.floor(H * (top + rnd(seed + i * 3) * 0.16));
+        o.fillStyle = col; o.fillRect(x, H - bh, bw, bh);
+        if (rnd(seed + i * 5) > 0.6) o.fillRect(x + 2, H - bh - 3, 2, 3);
+        if (win) for (let wy = H - bh + 3; wy < H - 10; wy += 4) for (let wx = x + 2; wx < x + bw - 2; wx += 3)
+          if (rnd(wx * 13 + wy * 7 + seed) > 0.62) { o.fillStyle = rnd(wx + wy) > 0.3 ? '#f7d51d' : '#ef9356'; o.fillRect(wx, wy, 1, 2); o.fillStyle = col; }
+        x += bw + (win ? 1 : 0); i++;
+      }
+    };
+    skyline(11, 0.22, '#3a2559', false);
+    skyline(29, 0.12, '#1d1733', true);
+    o.fillStyle = '#2d2f3a'; o.fillRect(0, H - 8, W, 8);
+    o.fillStyle = '#f4efe3'; for (let x = 2; x < W; x += 12) o.fillRect(x, H - 4, 5, 1);
+    base = off;
+  }
+  let tick = 0;
+  /* 배경 소방차 스프라이트 (1칸 = 화면 4px) */
+  const TB = ["...................................KKKKKKKKKK...", "...................................KLLLLMMMMK...", "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK...KKKKKKKKKK...", "KGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGKKKKKKKKKKKKKKK..", "KGKGKGKGKGKGKGKGKGKGKGKGKGKGKGKKKRRRRRRRRRRRRRK.", "KGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGKKRCCCCSKCCCCCKRK", "KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKRCCHHCKCSSCCCRK", "KRDDDDDDDDRDDDDDDDDRDDDDDDDDRRRRKRCCHHCKCSCCCCRK", "TRDRRRRRRDRDRRRRRRDRDRRRRRRDRRRRKRCHHHHKCCCCCCRK", "TRDRRRRRgDRDRRRRRgDRDRRRRRgDRRRRKRCHHHHKCCCCCCYK", "KRDRRRRRRDRDRRRRRRDRDRRRRRRDRRRRKRRRRRRKRRRRRRYK", "KWWWYKKKKKKKKKKWWWWWYWWWWWWWYWWWWWKKKKKKKKKKWWWK", "KORRRK........KRRRRRRRRRRRRRRRRRKRK........KGGgG", "KRRRRK........KRRRRRRRRRRRRRRRRRKRK........KGGGG", "KKKKKK........KKKKKKKKKKKKKKKKKKKKK........KKKKK"], TW = ["..KKKK..", ".KHHHHK.", "KHHggHHK", "KHgGGgHK", "KHgGGgHK", "KHHggHHK", ".KHHHHK.", "..KKKK.."];
+  const TP = {K:'#212529',R:'#e76e55',D:'#ce372b',W:'#ffffff',G:'#d3d3d3',g:'#8c8f99',C:'#9fd8ff',S:'#ffffff',Y:'#f7d51d',O:'#e59400',H:'#2d2f3a',T:'#ff3b2f'};
+  const RIM = [[3,1],[6,3],[4,6],[1,4]];
+  function drawTruck(x, y) {
+    const siren = (tick >> 1) % 2, bob = (tick >> 2) % 2, by = y + bob;
+    // 전조등 빛
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.fillStyle = 'rgba(255,226,110,.35)'; ctx.fillRect(x + 48, by + 9, 2, 2); ctx.fillStyle = 'rgba(255,226,110,.15)'; ctx.fillRect(x + 48, by + 8, 4, 4);
+    // 경광등 번짐 (양쪽 색이 번갈아)
+    const gc = siren ? '255,59,47' : '63,180,255', gx = x + (siren ? 37.5 : 41.5);
+    [[9, 7, .10], [6, 5, .16], [3, 3, .26]].forEach(([rw, rh, a]) => { ctx.fillStyle = `rgba(${gc},${a})`; ctx.fillRect(Math.floor(gx - rw), by + 1 - rh, rw * 2, rh * 2 - 2); });
+    ctx.globalCompositeOperation = 'source-over';
+    // 차체
+    TB.forEach((row, r) => { for (let c = 0; c < row.length; c++) {
+      let ch = row[c]; if (ch === '.') continue;
+      ctx.fillStyle = ch === 'L' ? (siren ? '#ff3b2f' : '#6b1e18') : ch === 'M' ? (siren ? '#0b3f66' : '#3fb4ff') : TP[ch];
+      ctx.fillRect(x + c, by + r, 1, 1);
+    } });
+    // 바퀴 (회전)
+    const rim = RIM[tick % 4];
+    [6, 35].forEach(wx => {
+      TW.forEach((row, r) => { for (let c = 0; c < 8; c++) { const ch = row[c]; if (ch === '.') continue; ctx.fillStyle = TP[ch]; ctx.fillRect(x + wx + c, y + 11 + r, 1, 1); } });
+      ctx.fillStyle = '#f4efe3'; ctx.fillRect(x + wx + rim[0], y + 11 + rim[1], 1, 1);
+    });
+    // 배기 연기
+    for (let k = 0; k < 4; k++) {
+      const age = (tick + k * 5) % 20, a = 0.5 * (1 - age / 20), sz = age < 6 ? 1 : age < 13 ? 2 : 3;
+      ctx.fillStyle = `rgba(211,211,211,${a.toFixed(2)})`;
+      ctx.fillRect(x - 2 - Math.floor(age * 0.7), by + 12 - Math.floor(age / 3) - sz, sz, sz);
+    }
+  }
+  function draw() {
+    ctx.drawImage(base, 0, 0);
+    stars.forEach((s, i) => {
+      const st = tick >> 1, on = s.b ? ((st + i) % 6 < 4) : ((st + i) % 11 !== 0);
+      if (!on) return;
+      ctx.fillStyle = s.b ? '#f7d51d' : '#f4efe3'; ctx.fillRect(s.x, s.y, 1, 1);
+      if (s.b) { ctx.fillStyle = 'rgba(247,213,29,.5)'; ctx.fillRect(s.x - 1, s.y, 1, 1); ctx.fillRect(s.x + 1, s.y, 1, 1); ctx.fillRect(s.x, s.y - 1, 1, 1); ctx.fillRect(s.x, s.y + 1, 1, 1); }
+    });
+    drawTruck((tick % (W + 120)) - 80, H - 22);
+  }
+  build(); draw();
+  addEventListener('resize', () => { build(); draw(); });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { tick++; draw(); }, 110);
+}
+</script>
+</body>
+</html>
